@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Darievenn 💝</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Caveat:wght@400;600&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ffe6ea,#f7e7d7,#e6e6ff);
+  font-family:'Quicksand', sans-serif;
+}
+
+/* FLOAT HEARTS */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:16px;
+  color:#ff6f91;
+  animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0);opacity:0;}
+  20%{opacity:1;}
+  100%{transform:translateY(-110vh);opacity:0;}
+}
+
+/* GIFT SCREEN */
+.gift-screen{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:radial-gradient(circle,#fff,#ffd6e0);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:10;
+}
+
+.gift-box{
+  width:160px;
+  height:160px;
+  background:#ff6f91;
+  border-radius:25px;
+  font-size:70px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  cursor:pointer;
+  box-shadow:0 25px 60px rgba(0,0,0,0.25);
+  transition:0.3s;
+}
+
+.gift-box:hover{
+  transform:scale(1.1);
+}
+
+.gift-text{
+  margin-top:20px;
+  font-family:'Caveat', cursive;
+  font-size:28px;
+  color:#7a4b5e;
+}
+
+/* BOOK */
+.book{
+  width:380px;
+  height:520px;
+  display:none;
+  perspective:2000px;
+}
+
+/* PAGE */
+.page{
+  width:100%;
+  height:100%;
+  position:absolute;
+  background:#fffaf7;
+  border-radius:18px;
+  box-shadow:0 25px 60px rgba(0,0,0,0.25);
+  transform-origin:left;
+  transition:transform 0.8s ease, opacity 0.4s;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:25px;
+}
+
+/* IMAGE */
+.page img{
+  width:100%;
+  height:320px;
+  object-fit:cover;
+  border-radius:15px;
+}
+
+/* TEXT */
+.caption{
+  margin-top:15px;
+  font-family:'Caveat', cursive;
+  font-size:24px;
+  color:#6b3b52;
+  text-align:center;
+}
+
+/* BUTTONS */
+.controls{
+  position:absolute;
+  bottom:15px;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  padding:0 20px;
+}
+
+button{
+  border:none;
+  padding:10px 15px;
+  border-radius:12px;
+  background:#ff6f91;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#ff4f78;
+}
+
+/* OPEN ANIMATION */
+.open{
+  animation:openGift 1s ease forwards;
+}
+
+@keyframes openGift{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.2);}
+  100%{transform:scale(0);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="bgm" loop>
+  <source src="you.mp3" type="audio/mpeg">
+</audio>
+
+<!-- GIFT -->
+<div class="gift-screen" id="giftScreen">
+  <div class="gift-box" onclick="openGift()">🎁</div>
+  <div class="gift-text">Tap to open your gift</div>
+</div>
+
+<!-- BOOK -->
+<div class="book" id="book">
+  <div class="page" id="page"></div>
+
+  <div class="controls">
+    <button onclick="prev()">⬅ Prev</button>
+    <button onclick="next()">Next ➡</button>
+  </div>
+</div>
+
+<script>
+/* CONTENT */
+const pages = [
+  {img:"foto2.jpg", text:"This is your special gift 💝"},
+  {img:"foto1.jpg", text:"Every moment feels warm 🌅"},
+  {img:"3.jpg", text:"You are soft and beautiful 🌸"},
+  {img:"5.jpg", text:"You are like the sky ☁️"},
+  {img:"4.jpg", text:"Memories will stay forever 💌"}
+];
+
+let index = 0;
+
+/* MUSIC */
+function playMusic(){
+  const music = document.getElementById("bgm");
+  music.volume = 0.5;
+  music.play().catch(()=>{});
+}
+
+/* OPEN GIFT */
+function openGift(){
+  document.getElementById("giftScreen").classList.add("open");
+
+  setTimeout(()=>{
+    document.getElementById("giftScreen").style.display="none";
+    document.getElementById("book").style.display="block";
+    render();
+    playMusic();
+  },900);
+}
+
+/* RENDER PAGE */
+function render(){
+  const page = document.getElementById("page");
+
+  page.style.transform="rotateY(-90deg)";
+  page.style.opacity="0";
+
+  setTimeout(()=>{
+    page.innerHTML=`
+      <img src="${pages[index].img}">
+      <div class="caption">${pages[index].text}</div>
+    `;
+    page.style.transform="rotateY(0deg)";
+    page.style.opacity="1";
+  },300);
+}
+
+/* NEXT */
+function next(){
+  if(index < pages.length-1){
+    index++;
+    render();
+  }
+}
+
+/* PREV */
+function prev(){
+  if(index > 0){
+    index--;
+    render();
+  }
+}
+
+/* FLOAT HEARTS */
+function heart(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💖";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(Math.random()*3+4)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+}
+setInterval(heart,400);
+</script>
+
+</body>
+</html>
